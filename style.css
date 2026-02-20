@@ -1,157 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:ital,wght@0,400;1,400&display=swap');
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: 'Montserrat', sans-serif;
-    background-color: #fff;
-    color: #333;
-    line-height: 1.6;
+  font-family: 'Open Sans', sans-serif;
+  color: #333;
+  line-height: 1.6;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 50px;
-    max-width: 1200px;
-    margin: 0 auto;
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background-color: #ffffff;
+  height: 80px;
 }
 
 .logo {
-    font-size: 1.2rem;
-    color: #ccc;
-    font-weight: 500;
+  font-size: 24px;
+  color: #b0b0b0;
+  font-family: sans-serif;
+  letter-spacing: 1px;
 }
 
-nav a {
-    text-decoration: none;
-    color: #333;
-    font-size: 0.9rem;
-    margin-left: 20px;
+.hamburger {
+  width: 24px;
+  height: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
 }
 
-.hero {
-    text-align: center;
-    padding: 60px 20px 40px;
-    max-width: 800px;
-    margin: 0 auto;
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: #333;
 }
 
-.hero h1 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    margin-bottom: 25px;
-    color: #000;
+.main-content {
+  background-color: #70B4C6;
+  padding: 80px 20px;
+  min-height: calc(100vh - 80px - 150px); 
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
 }
 
-.hero p {
-    font-size: 0.95rem;
-    color: #555;
-    margin-bottom: 30px;
-    line-height: 1.8;
+.background-blob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 900px;
+  height: 800px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 43% 57% 66% 34% / 44% 47% 53% 56%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  z-index: 1;
 }
 
-.source {
-    font-size: 0.8rem;
-    color: #888;
-    display: block;
-    margin-bottom: 40px;
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 900px;
+  width: 100%;
+  z-index: 2;
+  position: relative;
 }
 
-.grid-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    max-width: 900px;
-    margin: 0 auto 80px;
-    padding: 0 20px;
+.card {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
-.grid-item {
-    height: 250px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    text-align: center;
-    position: relative;
-    cursor: pointer;
-    transition: transform 0.2s;
+.card-number {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #69ACC0;
+  margin-bottom: 20px;
 }
 
-.grid-item:hover {
-    transform: scale(1.02);
+.card-text {
+  font-size: 14px;
+  color: #777;
+  font-style: italic;
+  line-height: 1.6;
 }
 
-.grid-item h3 {
-    font-size: 1rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    z-index: 2;
+.footer {
+  background-color: #333333;
+  color: #ffffff;
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 12px;
 }
 
-.grid-item i {
-    font-size: 4rem;
-    z-index: 2;
+.footer p {
+  margin-bottom: 10px;
 }
 
-.image-bg {
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
- 
-    filter: grayscale(100%); 
-}
-
-
-.image-bg h3, .image-bg i {
-    filter: none;
-}
-
-.color-bg.orange {
-    background-color: #f26522; 
-}
-
-.color-bg.green {
-    background-color: #9ccb3b;
-}
-
-.color-bg.cyan {
-    background-color: #2bc0c6;
-}
-
-
-.fa-coins, .fa-bullhorn, .fa-rocket, .fa-chart-line, .fa-money-bill-transfer, .fa-chess-knight {
-    stroke: white;
-    stroke-width: 10px; 
-}
-
-footer {
-    background-color: #333;
-    color: #fff;
-    text-align: center;
-    padding: 40px 20px;
-    font-size: 0.75rem;
+.sub-footer a {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 @media (max-width: 768px) {
-    .grid-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 500px) {
-    .grid-container {
-        grid-template-columns: 1fr;
-    }
-    header {
-        flex-direction: column;
-        gap: 10px;
-    }
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .background-blob {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    transform: none;
+    top: 0;
+    left: 0;
+  }
 }
